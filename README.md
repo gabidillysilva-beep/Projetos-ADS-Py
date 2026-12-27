@@ -13,7 +13,11 @@ Atualmente, o repositório conta com os seguintes scripts e exercícios prático
 * **`exercicio_input.py`**: Exercício focado na captura e tratamento de dados inseridos pelo usuário via terminal (`input`).
 * **`exercicio_logica_ou_semantica.py`**: Atividades voltadas para o fortalecimento da lógica de programação.
 * **`meu_primeiro_programa_em_python.py`**: O meu ponto de partida no universo Python.
-* **`script.py`**: Arquivo de testes e experimentações gerais.
+* **`atribuicao-entrada-e-saida_de_dados.py`**: Simulação de caixa de supermercado, com entrada de dados e cálculo do total.
+* **`exercicio_funcao_e_binding.py`**: Função que recebe um número e um texto, mostrando o conceito de binding.
+* **`exercicio_conversao_de_tipos.py`**: Conversão de tipos de dados (`int`, `float` e `bool`) a partir do que a pessoa digita.
+* **`1_estrutura-de-repeticao-for.py`** até **`6_estrutura-de-repeticao-for.py`**: Exercícios de estrutura de repetição com `for`.
+* **`script.py`**: Conexão com banco de dados PostgreSQL, com a senha fora do código, em variável de ambiente.
 
 ---
 
@@ -34,4 +38,4 @@ Este repositório está em constante evolução. Em breve, serão adicionados no
 
 ---
 
-Feito com 💻 por **Gabriella Dilly Silva**
+Feito com 💻 por **Gabriela Dilly Silva**
