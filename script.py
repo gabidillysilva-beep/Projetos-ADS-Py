@@ -1,32 +1,41 @@
+import os
+
 import psycopg2
 
-# Tenta conectar ao banco de dados
-try:
-    conexao = psycopg2.connect(
-        host="localhost",
-        database="postgres",
-        user="postgres",
-        password="@100416Mg"
-    )
+# A senha do banco fica fora do código, em variável de ambiente.
+# Antes de rodar, defina a variável SENHA_BANCO_DADOS no seu computador.
+senha_banco = os.environ.get("SENHA_BANCO_DADOS")
 
-    # Cria um 'cursor' para executar os comandos SQL
-    cursor = conexao.cursor()
+if not senha_banco:
+    print("Defina a variável de ambiente SENHA_BANCO_DADOS antes de rodar.")
+else:
+    # Tenta conectar ao banco de dados
+    try:
+        conexao = psycopg2.connect(
+            host="localhost",
+            database="postgres",
+            user="postgres",
+            password=senha_banco,
+        )
 
-    print("Conexão com o banco de dados realizada com sucesso!")
+        # Cria um 'cursor' para executar os comandos SQL
+        cursor = conexao.cursor()
 
-    # Vamos buscar aquele Teclado Mecânico que você cadastrou?
-    cursor.execute("SELECT nome, preco_revenda FROM Produtos;")
-    produtos = cursor.fetchall()
+        print("Conexão com o banco de dados realizada com sucesso!")
 
-    print("\n--- Produtos no Estoque ---")
-    for produto in produtos:
-        nome_produto = produto[0]
-        preco = produto[1]
-        print(f"Produto: {nome_produto} | Preço de Revenda: R$ {preco}")
+        # Vamos buscar aquele Teclado Mecânico que você cadastrou?
+        cursor.execute("SELECT nome, preco_revenda FROM Produtos;")
+        produtos = cursor.fetchall()
 
-    # Fecha a conexão para não consumir memória
-    cursor.close()
-    conexao.close()
+        print("\n--- Produtos no Estoque ---")
+        for produto in produtos:
+            nome_produto = produto[0]
+            preco = produto[1]
+            print(f"Produto: {nome_produto} | Preço de Revenda: R$ {preco}")
 
-except Exception as erro:
-    print(f"Erro ao conectar com o banco de dados: {erro}")
+        # Fecha a conexão para não consumir memória
+        cursor.close()
+        conexao.close()
+
+    except Exception as erro:
+        print(f"Erro ao conectar com o banco de dados: {erro}")
